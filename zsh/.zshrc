@@ -58,6 +58,7 @@ precmd() {
 
 # Aliases
 alias v='nvim'
+alias lzg='lazygit'
 alias o='xdg-open'
 alias yt-get-wav='yt-dlp -x --audio-format wav --audio-quality 0'
 alias bc='bc -q -l'

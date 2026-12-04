@@ -29,8 +29,10 @@ local tuiFileManager = "kitty -e zsh -ic 'y; zsh'"
 local notes = "kitty -e zsh -ic 'cd '$HOME/Documents/Notes/' && y; zsh'"
 local rss = "kitty -e zsh -ic 'newsraft; zsh'"
 local guiFileManager = "thunar"
-local menu = "wofi --show drun --style ~/.config/wofi/style.css"
+--local menu = "wofi --show drun --style ~/.config/wofi/style.css"
+local menu = "wofi --show drun"
 local browser = "firefox"
+local music = "supersonic-desktop"
 
 
 
@@ -114,24 +116,25 @@ local mainMod = "SUPER"
 -- General
 hl.bind(mainMod .. " + Return", hl.dsp.exec_cmd(terminal))
 hl.bind(mainMod .. " + B", hl.dsp.exec_cmd(browser))
+hl.bind(mainMod .. " + T", hl.dsp.exec_cmd("thunderbird"))
+hl.bind(mainMod .. " + P", hl.dsp.exec_cmd(music))
 hl.bind(mainMod .. " + Y", hl.dsp.exec_cmd("hyprpicker --autocopy"))
 hl.bind(mainMod .. " + C", hl.dsp.window.close())
 hl.bind(mainMod .. " + SHIFT + Q", hl.dsp.exit())
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(tuiFileManager))
-hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(guiFileManager))
+hl.bind(mainMod .. " + SHIFT + E", hl.dsp.exec_cmd(guiFileManager))
 hl.bind(mainMod .. " + N", hl.dsp.exec_cmd(notes))
 hl.bind(mainMod .. " + R", hl.dsp.exec_cmd(rss))
-hl.bind(mainMod .. " + SHIFT + E", hl.dsp.exec_cmd("guiFileManager"))
 hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mainMod .. " + D", hl.dsp.exec_cmd(menu))
 hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen())
 
-hl.bind(mainMod .. " + H",  hl.dsp.focus({ direction = "left" }))
+hl.bind(mainMod .. " + H", hl.dsp.focus({ direction = "left" }))
 hl.bind(mainMod .. " + L", hl.dsp.focus({ direction = "right" }))
-hl.bind(mainMod .. " + K",    hl.dsp.focus({ direction = "up" }))
-hl.bind(mainMod .. " + J",  hl.dsp.focus({ direction = "down" }))
+hl.bind(mainMod .. " + K", hl.dsp.focus({ direction = "up" }))
+hl.bind(mainMod .. " + J", hl.dsp.focus({ direction = "down" }))
 
---hl.bind( mainMod .. " + Tab", hl.dsp.workspace("previous"))
+hl.bind(mainMod .. " + Tab", hl.dsp.focus({workspace = "previous"}))
 
 for i = 1, 10 do
   local key = i % 10 -- 10 maps to key 0

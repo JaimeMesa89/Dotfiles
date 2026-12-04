@@ -12,8 +12,8 @@
   ],
 
   "hyprland/workspaces": {
-    "format": "{name}",
-    "disable-scroll": true
+    "on-click": "activate",
+    "format": "{name}"
   },
   "tray": {
     "icon-size": 18
